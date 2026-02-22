@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amore Cioccolato - اطلب الآن</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+    * {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #0a0a0a;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .app-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    /* الرأس والعنوان */
+    .header {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      animation: slideDown 0.8s ease-out;
+      border-bottom: 2px solid #dc2626;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .brand-title {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 0;
+      color: #ffffff;
+      text-shadow: 2px 2px 4px rgba(220, 38, 38, 0.3);
+      animation: slideDown 1s ease-out;
+    }
+
+    .brand-subtitle {
+      font-size: 0.95rem;
+      color: #dc2626;
+      margin-top: 0.5rem;
+      letter-spacing: 3px;
+      font-weight: 600;
+      animation: slideDown 1.2s ease-out;
+    }
+
+    .emoji {
+      margin-left: 0.5rem;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    /* المحتوى الرئيسي */
+    .content-section {
+      padding: 2rem 1.5rem;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+      text-align: center;
+      position: relative;
+      padding-bottom: 1rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: #dc2626;
+      border-radius: 2px;
+    }
+
+    /* الأزرار الرئيسية */
+    .btn-primary {
+      display: block;
+      width: 100%;
+      max-width: 350px;
+      margin: 1rem auto;
+      padding: 1.25rem;
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .btn-primary:hover {
+      background: #b91c1c;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.5);
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px);
+    }
+
+    /* كروت الفروع */
+    .branches-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .branches-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-width: 600px;
+      }
+    }
+
+    .branch-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      border: 2px solid #333333;
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .branch-card:hover {
+      border-color: #dc2626;
+      background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.3);
+    }
+
+    .branch-location {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-bottom: 0.5rem;
+    }
+
+    .branch-name {
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    /* شبكة التطبيقات */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 640px) {
+      .apps-grid {
+        grid-template-columns: repeat(3, 1fr);
+        max-width: 500px;
+        gap: 1.5rem;
+      }
+    }
+
+    .app-card {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+      border: 2px solid #333333;
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .app-card:hover {
+      border-color: #dc2626;
+      background: linear-gradient(135deg, #2a2a2a 0%, #3a3a3a 100%);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.3);
+    }
+
+    .app-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .app-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #dc2626;
+    }
+
+    /* الفاصل */
+    .divider {
+      width: 80px;
+      height: 2px;
+      background: #dc2626;
+      margin: 2rem auto;
+      border-radius: 1px;
+    }
+
+    /* التذييل */
+    .footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-top: 2px solid #333333;
+      color: #9ca3af;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    .footer-text {
+      margin: 0.5rem 0;
+    }
+
+    /* توافق الموبايل */
+    @media (max-width: 640px) {
+      .brand-title {
+        font-size: 2.5rem;
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+      }
+
+      .content-section {
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    /* رسالة النجاح */
+    .success-message {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: #dc2626;
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4);
+      animation: slideInTop 0.3s ease-out;
+      z-index: 999;
+      max-width: 90%;
+    }
+
+    @keyframes slideInTop {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-wrapper"><!-- الرأس -->
+   <header class="header">
+    <h1 class="brand-title">Amore Cioccolato</h1>
+    <p class="brand-subtitle">اشرب بالحب <span class="emoji">☕</span></p>
+   </header><!-- قسم المنيو -->
+   <section class="content-section">
+    <h2 class="section-title">📋 المنيو</h2><button class="btn-primary" onclick="openMenu()">عرض المنيو</button>
+   </section>
+   <div class="divider"></div><!-- قسم الفروع -->
+   <section class="content-section">
+    <h2 class="section-title">📍 فروعنا</h2>
+    <div class="branches-grid">
+     <div class="branch-card" onclick="openMaps('Baghdad Karrada Diamond')">
+      <div class="branch-location">
+       بغداد
+      </div>
+      <div class="branch-name">
+       الكرادة / دايموند مول
+      </div>
+     </div>
+     <div class="branch-card" onclick="openMaps('Baghdad Ziyounah Dream City')">
+      <div class="branch-location">
+       بغداد
+      </div>
+      <div class="branch-name">
+       زيونة / دريم سيتي مول
+      </div>
+     </div>
+     <div class="branch-card" onclick="openMaps('Baghdad Alindaa Cairo Mall')">
+      <div class="branch-location">
+       بغداد
+      </div>
+      <div class="branch-name">
+       النداء / القاهرة مول
+      </div>
+     </div>
+     <div class="branch-card" onclick="openMaps('Baghdad Aldora Iraq Mall')">
+      <div class="branch-location">
+       بغداد
+      </div>
+      <div class="branch-name">
+       الدورة / العراق مول
+      </div>
+     </div>
+     <div class="branch-card" onclick="openMaps('Karbala Harth Mall')">
+      <div class="branch-location">
+       كربلاء
+      </div>
+      <div class="branch-name">
+       الحارث مول
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="divider"></div><!-- قسم الطلب -->
+   <section class="content-section">
+    <h2 class="section-title">🛵 اطلب الآن</h2>
+    <div class="apps-grid">
+     <div class="app-card" onclick="openApp('talabat')">
+      <div class="app-icon">
+       🍴
+      </div>
+      <div class="app-name">
+       طلبات
+      </div>
+     </div>
+     <div class="app-card" onclick="openApp('buyfood')">
+      <div class="app-icon">
+       🍕
+      </div>
+      <div class="app-name">
+       بلي فود
+      </div>
+     </div>
+     <div class="app-card" onclick="openApp('toters')">
+      <div class="app-icon">
+       🚲
+      </div>
+      <div class="app-name">
+       توترز
+      </div>
+     </div>
+    </div>
+   </section><!-- التذييل -->
+   <footer class="footer">
+    <p class="footer-text">© 2024 Amore Cioccolato</p>
+    <p class="footer-text">Drink with Love ☕</p>
+   </footer>
+  </div>
+  <script>
+    // فتح المنيو
+    function openMenu() {
+      // استبدل الرابط بـ رابط ملف PDF الخاص بك
+      window.open('https://drive.google.com/file/d/10IQyPHblPDoD0obFq6iisBbn3B_tHebz/view?usp=drive_link', '_blank', 'noopener,noreferrer');
+      showMessage('جاري فتح المنيو...');
+    }
+
+    // فتح الخريطة
+    function openMaps(location) {
+      const mapsUrl = `https://www.google.com/maps/search/${encodeURIComponent(location + ' Iraq')}`;
+      window.open(mapsUrl, '_blank', 'noopener,noreferrer');
+      showMessage('جاري فتح الموقع على الخريطة...');
+    }
+
+    // فتح التطبيقات
+    function openApp(app) {
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      
+      const appLinks = {
+        talabat: {
+          ios: 'https://apps.apple.com/iq/app/talabat/id647223786',
+          android: 'https://play.google.com/store/apps/details?id=com.talabat.androidphone',
+          deeplink: 'talabat://search?q=Amore%20Cioccolato'
+        },
+        buyfood: {
+          ios: 'https://apps.apple.com/iq/app/buyfood/id1234567890',
+          android: 'https://play.google.com/store/apps/details?id=com.buyfood',
+          deeplink: 'buyfood://search?q=Amore%20Cioccolato'
+        },
+        toters: {
+          ios: 'https://apps.apple.com/iq/app/toters/id1234567890',
+          android: 'https://play.google.com/store/apps/details?id=com.toters',
+          deeplink: 'toters://search?q=Amore%20Cioccolato'
+        }
+      };
+
+      const appData = appLinks[app];
+      if (!appData) return;
+
+      // محاولة فتح التطبيق مباشرة
+      if (isMobile) {
+        const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+        const downloadLink = isIOS ? appData.ios : appData.android;
+        
+        // جرب فتح التطبيق أولاً
+        window.location.href = appData.deeplink;
+        
+        // إذا لم يفتح، افتح متجر التطبيقات بعد 1.5 ثانية
+        setTimeout(() => {
+          window.open(downloadLink, '_blank', 'noopener,noreferrer');
+        }, 1500);
+      } else {
+        // على الويب، افتح متجر التطبيقات
+        const storeLink = appData.android;
+        window.open(storeLink, '_blank', 'noopener,noreferrer');
+      }
+
+      showMessage(`جاري فتح ${app}...`);
+    }
+
+    // إظهار رسالة النجاح
+    function showMessage(text) {
+      const message = document.createElement('div');
+      message.className = 'success-message';
+      message.textContent = text;
+      document.body.appendChild(message);
+
+      setTimeout(() => {
+        message.style.animation = 'slideInTop 0.3s ease-out reverse';
+        setTimeout(() => message.remove(), 300);
+      }, 2000);
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d1e7f21f2b36d13',t:'MTc3MTc2MzQ0Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
